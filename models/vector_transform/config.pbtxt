@@ -1,0 +1,42 @@
+name: "vector_transform"
+backend: "python"
+max_batch_size: 8
+
+input [
+  {
+    name: "values"
+    data_type: TYPE_FP32
+    dims: [ -1 ]
+  }
+]
+
+output [
+  {
+    name: "scaled_values"
+    data_type: TYPE_FP32
+    dims: [ -1 ]
+  },
+  {
+    name: "sum"
+    data_type: TYPE_FP32
+    dims: [ 1 ]
+  }
+]
+
+instance_group [
+  {
+    kind: KIND_CPU
+    count: 1
+  }
+]
+
+dynamic_batching {
+  max_queue_delay_microseconds: 10000
+}
+
+parameters: {
+  key: "scale_factor"
+  value: {
+    string_value: "2.5"
+  }
+}
